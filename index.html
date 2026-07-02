@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icon.png">
+  <title>Scientia Via | Compilo</title>
+  <meta name="description" content="Browserbasierte IDE für Web-Projekte. HTML, CSS und JavaScript bearbeiten, kompilieren und im neuen Tab ausführen.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ide.css">
+</head>
+<body>
+  <div class="grid-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo-mark" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <path d="M4 6h16M4 12h10M4 18h16" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/>
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      </svg>
+      <div>
+        <div class="brand-title">Compilo · <a href="https://scientia-via.github.io/Home/">Scientia Via</a></div>
+        <div class="brand-sub">WEB · HTML / CSS / JS</div>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a href="#" id="saveBtn">Speichern</a>
+      <a href="#" id="importBtn">Importieren</a>
+      <a href="#" id="compileBtn">Kompilieren</a>
+      <a href="#" id="runBtn">Ausführen ▶</a>
+      <a href="#" id="exportBtn">Export ZIP</a>
+    </nav>
+    <input type="file" id="importInput" multiple accept=".html,.htm,.css,.js,.mjs,.json,.txt,.svg" style="display:none">
+    <button class="menu-btn mobile-toggle" id="menuBtn">☰</button>
+  </header>
+
+  <div class="ide-shell">
+    <aside class="sidebar" id="sidebar">
+      <h3>Projekte</h3>
+      <div class="row">
+        <button class="btn primary" id="newProjectBtn">+ Neues Projekt</button>
+      </div>
+      <ul class="project-list" id="projectList"></ul>
+      <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.15em;line-height:1.7">
+        TIPP: Klick ab und zu auf "Speichern" um deine Arbeit im Browser zu speichern.
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="ws-head">
+        <div class="title" id="projectTitle">—</div>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+      <div class="editor-wrap" id="editorWrap"></div>
+      <div class="statusbar">
+        <div id="status"><span class="dot ok"></span>Bereit</div>
+        <div>Compilo · v1 · localStorage</div>
+      </div>
+    </section>
+  </div>
+  
+	<footer>
+  <div>© Compilo · HTML / CSS / JS</div>
+  <div class="foot-meta">Made by Kevin Meyer · © 2026</div>
+	</footer>
+
+  <script src="ide.js"></script>
+</body>
+</html>
